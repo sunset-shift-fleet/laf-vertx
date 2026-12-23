@@ -32,8 +32,8 @@ public interface EnvironmentAware {
             //验证对象绑定
             Validates.validate(target);
             //调用初始化方法
-            if (target instanceof EnvironmentAware) {
-                ((EnvironmentAware) target).setup(vertx, environment);
+            if (target instanceof EnvironmentAware aware) {
+                aware.setup(vertx, environment);
             }
         }
         return target;
