@@ -294,8 +294,8 @@ public class RoutingVerticle extends AbstractVerticle {
             route.order(config.getOrder());
         }
         //设置路由配置
-        if (route instanceof MyRoute myRoute) {
-            myRoute.setConfig(config);
+        if (route instanceof MyRoute) {
+            ((MyRoute) route).setConfig(config);
         }
         // 设置能产生的内容
         buildProduces(route, config);
@@ -394,10 +394,10 @@ public class RoutingVerticle extends AbstractVerticle {
                 handler = buildCommand(handlerName, environment);
             }
             if (handler != null) {
-                if (handler instanceof RouteAware aware) {
+                if (handler instanceof RouteAware) {
                     //感知路由配置，复制一份对象，确保环境初始化的设置
-                    handler = aware.clone();
-                    aware.setup(config);
+                    handler = ((RouteAware) handler).clone();
+                    ((RouteAware) handler).setup(config);
                 }
                 if (handler instanceof Blocking) {
                     route.blockingHandler(handler);
@@ -596,8 +596,8 @@ public class RoutingVerticle extends AbstractVerticle {
                 //处理结果
                 Command.Result result = null;
                 if (obj != null) {
-                    if (obj instanceof Command.Result result1) {
-                        result = result1;
+                    if (obj instanceof Command.Result) {
+                        result = (Command.Result) obj;
                     } else {
                         result = new Command.Result(obj);
                     }

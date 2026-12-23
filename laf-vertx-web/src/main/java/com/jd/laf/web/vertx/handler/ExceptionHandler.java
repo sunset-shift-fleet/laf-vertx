@@ -33,7 +33,7 @@ public class ExceptionHandler implements ErrorHandler {
 
         //输出日志
         if (response != null) {
-            if (throwable != null && response instanceof ErrorResponse errorResponse && errorResponse.isTrace()) {
+            if (throwable != null && response instanceof ErrorResponse && ((ErrorResponse) response).isTrace()) {
                 logger.error(context.request().path() + ": " + response.getMessage(), throwable);
             } else {
                 logger.error(context.request().path() + ": " + response.getMessage());

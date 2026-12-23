@@ -184,8 +184,8 @@ public interface Environment {
         Object result = getObject(name);
         if (result == null) {
             return null;
-        } else if (result instanceof Number number) {
-            return number.byteValue();
+        } else if (result instanceof Number) {
+            return ((Number) result).byteValue();
         } else if (result instanceof CharSequence || result instanceof Character) {
             String text = result.toString();
             if (text == null || text.isEmpty()) {
@@ -222,8 +222,8 @@ public interface Environment {
         Object result = getObject(name);
         if (result == null) {
             return null;
-        } else if (result instanceof Number number) {
-            return number.shortValue();
+        } else if (result instanceof Number) {
+            return ((Number) result).shortValue();
         } else if (result instanceof CharSequence || result instanceof Character) {
             String text = result.toString();
             if (text == null || text.isEmpty()) {
@@ -260,8 +260,8 @@ public interface Environment {
         Object result = getObject(name);
         if (result == null) {
             return null;
-        } else if (result instanceof Number number) {
-            return number.intValue();
+        } else if (result instanceof Number) {
+            return ((Number) result).intValue();
         } else if (result instanceof CharSequence || result instanceof Character) {
             String text = result.toString();
             if (text == null || text.isEmpty()) {
@@ -298,8 +298,8 @@ public interface Environment {
         Object result = getObject(name);
         if (result == null) {
             return null;
-        } else if (result instanceof Number number) {
-            return number.longValue();
+        } else if (result instanceof Number) {
+            return ((Number) result).longValue();
         } else if (result instanceof CharSequence || result instanceof Character) {
             String text = result.toString();
             if (text == null || text.isEmpty()) {
@@ -336,8 +336,8 @@ public interface Environment {
         Object result = getObject(name);
         if (result == null) {
             return null;
-        } else if (result instanceof Number number) {
-            return number.floatValue();
+        } else if (result instanceof Number) {
+            return ((Number) result).floatValue();
         } else if (result instanceof CharSequence || result instanceof Character) {
             String text = result.toString();
             if (text == null || text.isEmpty()) {
@@ -374,8 +374,8 @@ public interface Environment {
         Object result = getObject(name);
         if (result == null) {
             return null;
-        } else if (result instanceof Number number) {
-            return number.doubleValue();
+        } else if (result instanceof Number) {
+            return ((Number) result).doubleValue();
         } else if (result instanceof CharSequence || result instanceof Character) {
             String text = result.toString();
             if (text == null || text.isEmpty()) {
@@ -412,12 +412,12 @@ public interface Environment {
         Object result = getObject(name);
         if (result == null) {
             return null;
-        } else if (result instanceof Number number) {
-            return number.longValue() != 0;
-        } else if (result instanceof Boolean boolean1) {
-            return boolean1;
-        } else if (result instanceof Character character) {
-            return character != '0';
+        } else if (result instanceof Number) {
+            return ((Number) result).longValue() != 0;
+        } else if (result instanceof Boolean) {
+            return (Boolean) result;
+        } else if (result instanceof Character) {
+            return ((Character) result) != '0';
         } else if (result instanceof CharSequence) {
             String value = result.toString();
             if ("true".equalsIgnoreCase(value)) {
@@ -456,10 +456,10 @@ public interface Environment {
         Object result = getObject(name);
         if (result == null) {
             return null;
-        } else if (result instanceof Date date) {
-            return date;
-        } else if (result instanceof Number number) {
-            return new Date(number.longValue());
+        } else if (result instanceof Date) {
+            return (Date) result;
+        } else if (result instanceof Number) {
+            return new Date(((Number) result).longValue());
         } else if (result instanceof CharSequence) {
             String value = result.toString();
             try {
@@ -494,10 +494,10 @@ public interface Environment {
         Object result = getObject(name);
         if (result == null) {
             return null;
-        } else if (result instanceof Date date) {
-            return date;
-        } else if (result instanceof Number number) {
-            return new Date(number.longValue());
+        } else if (result instanceof Date) {
+            return (Date) result;
+        } else if (result instanceof Number) {
+            return new Date(((Number) result).longValue());
         } else if (format == null) {
             return null;
         } else if (result instanceof CharSequence) {
